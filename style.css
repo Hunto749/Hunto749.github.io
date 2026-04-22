@@ -1,0 +1,60 @@
+#board {
+    display: grid;
+    grid-template-columns: repeat(5, 85px);
+    grid-template-rows: repeat(6, 90px);
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+.tile {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #ffffff;
+
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 2px solid #d3d6da;
+  font-family: Arial, sans-serif;
+
+  transition: transform 0.3s;
+  transform-style: preserve-3d;
+}
+
+.tile.flip {
+  transform: rotateY(360deg);
+}
+
+.tile.correct {
+  background-color: green;
+  color: white;
+}
+
+.tile.partial {
+  background-color: gold;
+  color: white;
+}
+
+.tile.wrong {
+  background-color: gray;
+  color: white;
+}
+
+.tile.error {
+  animation: shake 0.3s;
+  background-color: #ff4d4d;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
